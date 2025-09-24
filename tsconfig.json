@@ -13,14 +13,13 @@
     "forceConsistentCasingInFileNames": true,
     "moduleResolution": "node",
     "baseUrl": ".",
-    "paths": {
-      "~/*": [
-        "src/*"
-      ]
-    }
+    // ADICIONADO: Esta linha diz ao TypeScript para manter a estrutura de pastas
+    // a partir da raiz do projeto (onde está o 'tsconfig.json'). É a correção principal.
+    "rootDir": "."
   },
+  // ALTERADO: Agora incluímos apenas os arquivos .ts dentro da pasta 'nodes'
+  // e suas subpastas, e removemos a referência à pasta 'credentials' que não existe.
   "include": [
-    "nodes",
-    "credentials"
+    "nodes/**/*.ts"
   ]
 }
